@@ -1,0 +1,25 @@
+DirectoryIndex index.html index.php
+AddType application/xml rdf
+RewriteEngine On
+# Specify here the absolute path from the document root to the GeoIRI directory
+RewriteBase /id/resolution/
+# Adds a trailing slash after /geometry, if missing.
+#RewriteRule ^(id|doc)/resolution$ ./$1/resolution/ [R=301,L]
+#RewriteRule ^(id|doc)/resolution$ ./$1/resolution/ [R=301,L]
+# Adds a trailing slash after /geometry/[SRS], if missing.
+#RewriteRule ^(id|doc)/resolution/([\d]+)$ ./$1/resolution/$2/ [R=301,L]
+RewriteRule ^(scale|distance|horizontal-distance|vertical-distance|angular-distance)$ $1/ [R=301,L]
+# Performs an HTTP 303 redirection from the URI of the geometry (/geometry/id/*)
+# to the URI its description /geometry/doc/*).
+#RewriteRule ^id(/.+) ./doc$1 [R=303,L]
+# Maps the URI path to the URI query string submitted to the GeoIRI API.
+#RewriteRule ^(id|doc)/geometry(/([^/]*)(/(([^/]*[\d]+[\)]*\))(\.(.+))?)?)?)?$ geometry/?srs=$3&georep=$6&format=$8 [NC,PT]
+#RewriteRule ^(id|doc)/resolution(/(((scale)(/([0-9]+)))|((distance)(/(mm|cm|dm|m|km))))(/([0-9]+)(\.(.+))?)?)?$ resolution/?type=$5&uom=$7&quantity=$8&format=$8 [NC,PT]
+#RewriteRule ^(id|doc)/resolution(/(((scale|distance)(/([a-z0-9]+)(/([0-9]+(\.[0-9]+)?(\.(.+))?)?)?)?)?)?)?$ resolution/?type=$5&uom=$7&quantity=$8&format=$9 [NC,PT]
+#RewriteRule ^(id|doc)/resolution(/(scale)(/([0-9]+)(/([0-9\.]+)(\.(.+))?)?)?)?$ resolution/?type=$3&uom=$5&quantity=$7&format=$9 [NC,PT]
+#RewriteRule ^(id|doc)/resolution(/(scale|distance)(/([0-9a-z]+)(/([0-9\.]+)(\.(.+))?)?)?)?$ resolution/?type=$3&uom=$5&quantity=$7&format=$9 [NC,PT]
+# With no UoM
+#RewriteRule ^(id|doc)/resolution(/(scale|distance|horizontal-distance|vertical-distance|angular-distance)(/([0-9\.]+)(\.(.+))?)?)?$ resolution/?type=$3&uom=$5&quantity=$7&format=$9 [NC,PT]
+RewriteRule ^((scale|distance|horizontal-distance|vertical-distance|angular-distance)/(([0-9\.]+)(\.(.+))?)?)?$ index.php?type=$2&uom=&quantity=$4&format=$6 [NC,PT]
+# With UoM
+#RewriteRule ^(id|doc)/resolution(/(scale|distance|horizontal-distance|vertical-distance|angular-distance)(/([1-9]?[0-9]+|m|deg)(/([1-9]?[0-9]+)(\.(.+))?)?)?)?$ resolution/?type=$3&uom=$5&quantity=$7&format=$9 [NC,PT]

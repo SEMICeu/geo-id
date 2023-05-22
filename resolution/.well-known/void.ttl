@@ -1,0 +1,50 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://geodcat-ap.semic.eu/id/resolution/#about>
+  a void:DatasetDescription ;
+  dc:modified "2022-03-16T22:58:03+01:00"^^xsd:dateTime ;
+  foaf:primaryTopic <http://geodcat-ap.semic.eu/id/resolution/> .
+
+<http://geodcat-ap.semic.eu/id/resolution/>
+  a void:Dataset ;
+  dc:subject <http://inspire.ec.europa.eu/glossary/Resolution> ;
+  dc:title "Measurement resolution"@en ;
+  dc:description "The dataset of all measurement resolutions."@en ;
+  void:uriSpace "http://geodcat-ap.semic.eu/id/resolution/"^^xsd:anyURI ;
+  void:vocabulary dc:, <http://www.w3.org/ns/dqv#>, <http://data.europa.eu/930/>, rdf:, rdfs:, <http://purl.org/linked-data/sdmx/2009/attribute#> ;
+  void:exampleResource <http://geodcat-ap.semic.eu/id/resolution/scale/100>, <http://geodcat-ap.semic.eu/id/resolution/horizontal-distance/100>, <http://geodcat-ap.semic.eu/id/resolution/vertical-distance/100>, <http://geodcat-ap.semic.eu/id/resolution/angular-distance/100> ;
+  void:subset <http://geodcat-ap.semic.eu/id/resolution/scale/>, <http://geodcat-ap.semic.eu/id/resolution/horizontal-distance/>, <http://geodcat-ap.semic.eu/id/resolution/vertical-distance/>, <http://geodcat-ap.semic.eu/id/resolution/angular-distance/> .
+
+<http://geodcat-ap.semic.eu/id/resolution/scale/>
+  a void:Dataset ;
+  dc:title "Scale"@en ;
+  dc:description "The dataset of all scales."@en ;
+  void:uriSpace "http://geodcat-ap.semic.eu/id/resolution/scale/"^^xsd:anyURI ;
+  void:exampleResource <http://geodcat-ap.semic.eu/id/resolution/scale/100> .
+
+<http://geodcat-ap.semic.eu/id/resolution/horizontal-distance/>
+  a void:Dataset ;
+  dc:title "Horizontal ground distance"@en ;
+  dc:description "The dataset of all horizontal ground distances."@en ;
+  void:uriSpace "http://geodcat-ap.semic.eu/id/resolution/horizontal-distance/"^^xsd:anyURI ;
+  void:exampleResource <http://geodcat-ap.semic.eu/id/resolution/horizontal-distance/100> .
+
+<http://geodcat-ap.semic.eu/id/resolution/vertical-distance/>
+  a void:Dataset ;
+  dc:title "Vertical distance"@en ;
+  dc:description "The dataset of all vertical distances."@en ;
+  void:uriSpace "http://geodcat-ap.semic.eu/id/resolution/vertical-distance/"^^xsd:anyURI ;
+  void:exampleResource <http://geodcat-ap.semic.eu/id/resolution/vertical-distance/100> .
+
+<http://geodcat-ap.semic.eu/id/resolution/angular-distance/>
+  a void:Dataset ;
+  dc:title "Angular distance"@en ;
+  dc:description "The dataset of all angular distances."@en ;
+  void:uriSpace "http://geodcat-ap.semic.eu/id/resolution/angular-distance/"^^xsd:anyURI ;
+  void:exampleResource <http://geodcat-ap.semic.eu/id/resolution/angular-distance/100> .
+
