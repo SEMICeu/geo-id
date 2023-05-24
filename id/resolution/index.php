@@ -36,15 +36,15 @@ function createPage($pageTitle = null, $pageSubTitle = null, $pageLogo = null, $
   return $output;
 }
 
-$css[] = 'http://geodcat-ap.semic.eu/common/normalize.css';
+$css[] = '/id/resolution/css/normalize.css';
 $css[] = 'http://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400italic,600,600italic,300';
-$css[] = 'http://geodcat-ap.semic.eu/common/screen.css';
+$css[] = '/id/resolution/css/screen.css';
 $js[] = 'http://code.jquery.com/jquery-1.11.0.min.js';
 
 $pageTitle = "Measurement resolution";
 $pageSubTitle = "HTTP URIs for measurement resolution";
-$pageLogo = '<div class="logo"><a href="https://joinup.ec.europa.eu/node/139283/" target="_blank"><img src="http://geodcat-ap.semic.eu/common/isa-dcat-ap-geo-logo.png" title="GeoDCAT-AP" width="90" height="90"/></a></div>';
-$footer = '<footer><p>This work is jointly supported by the <a href="https://joinup.ec.europa.eu/community/are3na/" target="_blank">ARe3NA</a> and <a href="https://joinup.ec.europa.eu/community/semic/" target="_blank">SEMIC</a> Actions of the <a href="http://ec.europa.eu/isa/" target="_blank">EU ISA Programme</a>.</p><p> <a href="https://joinup.ec.europa.eu/community/are3na/" target="_blank"><img alt="ARe3NA" src="http://geodcat-ap.semic.eu/common/isa-are3na-logo.jpg" height="70"></a>  <a href="https://joinup.ec.europa.eu/community/semic/" target="_blank"><img alt="SEMIC" src="http://geodcat-ap.semic.eu/common/isa-semic-logo.png" height="70"></a>  <a href="http://ec.europa.eu/isa/" target="_blank"><img alt="ISA" src="http://geodcat-ap.semic.eu/common/isa-logo.png" height="70"></a> </p></footer>';
+$pageLogo = '<div class="logo"><a href="https://joinup.ec.europa.eu/node/139283/" target="_blank"><img src="/id/resolution/isa-dcat-ap-geo-logo.png" title="GeoDCAT-AP" width="90" height="90"/></a></div>';
+$footer = '<footer><p>This work is jointly supported by the <a href="https://joinup.ec.europa.eu/community/are3na/" target="_blank">ARe3NA</a> and <a href="https://joinup.ec.europa.eu/community/semic/" target="_blank">SEMIC</a> Actions of the <a href="http://ec.europa.eu/isa/" target="_blank">EU ISA Programme</a>.</p><p> <a href="https://joinup.ec.europa.eu/community/are3na/" target="_blank"><img alt="ARe3NA" src="/id/resolution/isa-are3na-logo.jpg" height="70"></a>  <a href="https://joinup.ec.europa.eu/community/semic/" target="_blank"><img alt="SEMIC" src="http://geodcat-ap.semic.eu/common/isa-semic-logo.png" height="70"></a>  <a href="http://ec.europa.eu/isa/" target="_blank"><img alt="ISA" src="http://geodcat-ap.semic.eu/common/isa-logo.png" height="70"></a> </p></footer>';
 
 $ns["dct"] = "http://purl.org/dc/terms/";
 $ns["dqv"] = "http://www.w3.org/ns/dqv#";
@@ -296,7 +296,8 @@ foreach ($voidns as $k => $v) {
   $output["nt"] = $graph->serialise("ntriples");
   $output["ttl"] = $graph->serialise("turtle");
   $output["n3"] = $graph->serialise("n3");
-  $output["jsonld"] = $graph->serialise("jsonld");
+  $output["jsonld"] = 'disabled';
+//  $output["jsonld"] = $graph->serialise("jsonld");
   
 //  file_put_contents('.well-known/void.rdf', $output["rdf"]);
   file_put_contents('.well-known/void.ttl', $output["ttl"]);
@@ -425,7 +426,8 @@ foreach ($voidns as $k => $v) {
   $output["nt"] = $graph->serialise("ntriples");
   $output["ttl"] = $graph->serialise("turtle");
   $output["n3"] = $graph->serialise("n3");
-  $output["jsonld"] = $graph->serialise("jsonld");
+  $output["jsonld"] = 'disabled';
+//  $output["jsonld"] = $graph->serialise("jsonld");
   
 $min = null;
 $max = null;
@@ -552,7 +554,8 @@ $output["rdf"] .= '</rdf:RDF>';
   $output["nt"] = $graph->serialise("ntriples");
   $output["ttl"] = $graph->serialise("turtle");
   $output["n3"] = $graph->serialise("n3");
-  $output["jsonld"] = $graph->serialise("jsonld");
+  $output["jsonld"] = 'disabled';
+//  $output["jsonld"] = $graph->serialise("jsonld");
   
 /*
 $output["html"] = null;

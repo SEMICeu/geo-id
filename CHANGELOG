@@ -1,0 +1,9 @@
+24-05-2023
+
+- moved code to path it was originally installed under /id/resolution
+- moded code to build the container to the root of the repository
+- added css from the central space to /id/resolution/css
+- adapted index.php to reflect the css change
+- disabled jsonld option in php as EasyRDF throws an exception on it
+- disabled the use of the php composer to have the same code as on the original server
+- added the minimal apache config to get it working (needed serverName to be set), as this is a service behind a reverse proxy

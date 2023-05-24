@@ -1,0 +1,22 @@
+header, section, footer {
+  overflow: hidden;
+}
+#src {
+  font-size: 1.4em;
+  width: 100%;
+}
+.metadata dt {
+  display: block;
+  float: none;
+  text-align: left;
+  width: auto;
+}
+.metadata dd {
+  margin-left: 40px;
+}
+a, code, pre {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
